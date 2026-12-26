@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie — AI-first food ordering</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#/"><img src="/static/images/logo.svg" alt="">Twiggy <span>Genie</span></a>
+    <label class="loc">📍<select id="city" aria-label="Location"></select></label>
+    <form id="search" class="search" role="search">
+      <input id="q" placeholder="Search dishes or restaurants" aria-label="Search">
+      <button aria-label="Search">🔍</button>
+    </form>
+    <nav id="links"></nav>
+  </header>
+  <main id="view"></main>
+  <footer>Twiggy Genie · Demo project with synthetic data. No real orders or payments.</footer>
+
+  <button id="genie-btn" class="fab">✨ Ask Genie</button>
+  <aside id="genie" class="genie" hidden aria-label="AI Genie chat">
+    <header><div><b>AI Genie</b><small id="mode">fallback mode</small></div><button id="genie-close" aria-label="Close">✕</button></header>
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <form id="chat"><input id="msg" maxlength="500" placeholder="e.g. veg food under ₹300" autocomplete="off"><button>Send</button></form>
+  </aside>
+
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="assertive"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

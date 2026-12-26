@@ -1,0 +1,29 @@
+"""Database table definitions (plain SQLite)."""
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL, address TEXT NOT NULL DEFAULT '', city TEXT NOT NULL,
+  diet TEXT NOT NULL, allergies TEXT NOT NULL DEFAULT '[]', budget INTEGER NOT NULL DEFAULT 500);
+CREATE TABLE IF NOT EXISTS restaurants(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, cuisine TEXT NOT NULL,
+  rating REAL NOT NULL, eta_minutes INTEGER NOT NULL, is_open INTEGER NOT NULL,
+  pure_veg INTEGER NOT NULL, description TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT 'synthetic');
+CREATE TABLE IF NOT EXISTS dishes(
+  id INTEGER PRIMARY KEY, restaurant_id INTEGER NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', price INTEGER NOT NULL,
+  diet_type TEXT NOT NULL, ingredients TEXT NOT NULL, allergens TEXT, popularity INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS ix_dish_rest ON dishes(restaurant_id);
+CREATE TABLE IF NOT EXISTS cart_items(
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  dish_id INTEGER NOT NULL REFERENCES dishes(id) ON DELETE CASCADE,
+  quantity INTEGER NOT NULL, PRIMARY KEY(user_id, dish_id));
+CREATE TABLE IF NOT EXISTS confirmations(
+  id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, cart_hash TEXT NOT NULL,
+  expires_at REAL NOT NULL, used INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS orders(
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, restaurant_name TEXT NOT NULL,
+  items TEXT NOT NULL, total INTEGER NOT NULL, address TEXT NOT NULL, status TEXT NOT NULL,
+  history TEXT NOT NULL, eta_minutes INTEGER NOT NULL, created_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS chat_state(user_id INTEGER PRIMARY KEY, state TEXT NOT NULL);
+"""
